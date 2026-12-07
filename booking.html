@@ -47,27 +47,27 @@ tailwind.config = {
         <span class="flex-1">Диагностика</span><span class="font-head font-bold whitespace-nowrap">бесплатно</span>
       </label>
       <label class="flex items-center gap-3 rounded-xl px-4 py-3 cursor-pointer bg-neutral-50 dark:bg-neutral-900">
-        <input type="checkbox" data-price="500" class="size-5 accent-orange-600">
+        <input type="checkbox" data-price="200" class="size-5 accent-orange-600">
         <span class="flex-1">Регулировка тормозов</span><span class="font-head font-bold whitespace-nowrap">200 L</span>
       </label>
       <label class="flex items-center gap-3 rounded-xl px-4 py-3 cursor-pointer bg-neutral-50 dark:bg-neutral-900">
-        <input type="checkbox" data-price="600" class="size-5 accent-orange-600">
+        <input type="checkbox" data-price="250" class="size-5 accent-orange-600">
         <span class="flex-1">Регулировка переключателей</span><span class="font-head font-bold whitespace-nowrap">250 L</span>
       </label>
       <label class="flex items-center gap-3 rounded-xl px-4 py-3 cursor-pointer bg-neutral-50 dark:bg-neutral-900">
-        <input type="checkbox" data-price="400" class="size-5 accent-orange-600">
+        <input type="checkbox" data-price="150" class="size-5 accent-orange-600">
         <span class="flex-1">Замена цепи</span><span class="font-head font-bold whitespace-nowrap">150 L</span>
       </label>
       <label class="flex items-center gap-3 rounded-xl px-4 py-3 cursor-pointer bg-neutral-50 dark:bg-neutral-900">
-        <input type="checkbox" data-price="350" class="size-5 accent-orange-600">
+        <input type="checkbox" data-price="100" class="size-5 accent-orange-600">
         <span class="flex-1">Замена камеры или покрышки</span><span class="font-head font-bold whitespace-nowrap">100 L</span>
       </label>
       <label class="flex items-center gap-3 rounded-xl px-4 py-3 cursor-pointer bg-neutral-50 dark:bg-neutral-900">
-        <input type="checkbox" data-price="700" class="size-5 accent-orange-600">
+        <input type="checkbox" data-price="300" class="size-5 accent-orange-600">
         <span class="flex-1">Правка восьмёрки</span><span class="font-head font-bold whitespace-nowrap">300 L</span>
       </label>
       <label class="flex items-center gap-3 rounded-xl px-4 py-3 cursor-pointer bg-neutral-50 dark:bg-neutral-900">
-        <input type="checkbox" data-price="2500" class="size-5 accent-orange-600">
+        <input type="checkbox" data-price="600" class="size-5 accent-orange-600">
         <span class="flex-1">Комплексное ТО</span><span class="font-head font-bold whitespace-nowrap">600 L</span>
       </label>
       </div>
@@ -89,22 +89,24 @@ tailwind.config = {
 
 <footer class="max-w-5xl mx-auto px-5 py-10 mt-8 text-sm border-t border-neutral-300 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400">© 2026 Велосервис «Спица»</footer>
 <script>
-const boxes=document.querySelectorAll('#blist input');
-const ok=document.getElementById('ok'), d=document.getElementById('d');
-d.min=new Date().toISOString().slice(0,10);
-document.getElementById('blist').addEventListener('change',()=>{
-  let t=0;boxes.forEach(b=>{if(b.checked)t+=+b.dataset.price});
-  document.getElementById('sum').textContent=t.toLocaleString('ru-RU');
-});
-document.getElementById('send').addEventListener('click',()=>{
-  const n=document.getElementById('n').value.trim(), t=document.getElementById('t').value.trim();
-  ok.classList.remove('hidden');
-  if(![...boxes].some(b=>b.checked)){ok.textContent='Выберите хотя бы одну работу или диагностику.';return;}
-  if(!d.value){ok.textContent='Укажите дату визита.';return;}
-  if(!n||!t){ok.textContent='Укажите имя и телефон, чтобы мы подтвердили запись.';return;}
-  const dt=new Date(d.value).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
-  ok.textContent=`Спасибо, ${n}! Ждём вас ${dt}. Позвоним по номеру ${t} для подтверждения.`;
-});
+  const boxes=document.querySelectorAll('#blist input');
+  const ok=document.getElementById('ok'), d=document.getElementById('d');
+  d.min=new Date().toISOString().slice(0,10);
+  document.getElementById('blist').addEventListener('change',()=>{
+    let t=0;boxes.forEach(b=>{
+      if (b.checked) t+=+b.dataset.price
+      });
+    document.getElementById('sum').textContent=t.toLocaleString('ru-RU');
+  });
+  document.getElementById('send').addEventListener('click',()=>{
+    const n=document.getElementById('n').value.trim(), t=document.getElementById('t').value.trim();
+    ok.classList.remove('hidden');
+    if(![...boxes].some(b=>b.checked)){ok.textContent='Выберите хотя бы одну работу или диагностику.';return;}
+    if(!d.value){ok.textContent='Укажите дату визита.';return;}
+    if(!n||!t){ok.textContent='Укажите имя и телефон, чтобы мы подтвердили запись.';return;}
+    const dt=new Date(d.value).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+    ok.textContent=`Спасибо, ${n}! Ждём вас ${dt}. Позвоним по номеру ${t} для подтверждения.`;
+  });
 </script>
 </body>
 </html>
