@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru" class="pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] scroll-pt-[env(safe-area-inset-top)]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Велосервис «Спица»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = {
+  darkMode: ['variant', [
+    '@media (prefers-color-scheme: dark) { &:not([data-theme="light"] *) }',
+    '&:is([data-theme="dark"] *)'
+  ]],
+  theme: { extend: { fontFamily: {
+    head: ['Archivo', 'Arial', 'sans-serif'],
+    body: ['"Public Sans"', 'Arial', 'sans-serif']
+  }}}
+}
+</script>
+</head>
+<body class="font-body text-[17px] leading-relaxed bg-neutral-200 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 before:content-[''] before:fixed before:inset-x-0 before:top-0 before:h-[env(safe-area-inset-top)] before:z-30 before:bg-neutral-200 dark:before:bg-neutral-950">
+
+<header class="sticky top-[env(safe-area-inset-top)] z-40 backdrop-blur border-b bg-neutral-200/95 border-neutral-300 dark:bg-neutral-950/95 dark:border-neutral-800">
+  <div class="max-w-5xl mx-auto px-5 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+    <a href="index.html" class="font-head font-black text-2xl tracking-tight">Спица</a>
+    <nav class="flex gap-5 font-head font-bold text-[15px]">
+      <a href="index.html">Главная</a>
+      <a href="prices.html">Цены</a>
+      <a href="booking.html" class="text-orange-700 dark:text-orange-400 underline underline-offset-8">Запись</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-5 py-12 md:py-20">
+  <h1 class="font-head font-black text-4xl md:text-6xl tracking-tight">Запись на ремонт</h1>
+  <div class="mt-10 grid md:grid-cols-2 gap-8">
+    <div>
+      <h2 class="font-head font-extrabold text-xl">Что нужно сделать</h2>
+      <div id="blist" class="mt-4 space-y-3">
+      <label class="flex items-center gap-3 rounded-xl px-4 py-3 cursor-pointer bg-neutral-50 dark:bg-neutral-900">
+        <input type="checkbox" data-price="0" class="size-5 accent-orange-600">
+        <span class="flex-1">Диагностика</span><span class="font-head font-bold whitespace-nowrap">бесплатно</span>
+      </label>
+      <label class="flex items-center gap-3 rounded-xl px-4 py-3 cursor-pointer bg-neutral-50 dark:bg-neutral-900">
+        <input type="checkbox" data-price="500" class="size-5 accent-orange-600">
+        <span class="flex-1">Регулировка тормозов</span><span class="font-head font-bold whitespace-nowrap">200 L</span>
+      </label>
+      <label class="flex items-center gap-3 rounded-xl px-4 py-3 cursor-pointer bg-neutral-50 dark:bg-neutral-900">
+        <input type="checkbox" data-price="600" class="size-5 accent-orange-600">
+        <span class="flex-1">Регулировка переключателей</span><span class="font-head font-bold whitespace-nowrap">250 L</span>
+      </label>
+      <label class="flex items-center gap-3 rounded-xl px-4 py-3 cursor-pointer bg-neutral-50 dark:bg-neutral-900">
+        <input type="checkbox" data-price="400" class="size-5 accent-orange-600">
+        <span class="flex-1">Замена цепи</span><span class="font-head font-bold whitespace-nowrap">150 L</span>
+      </label>
+      <label class="flex items-center gap-3 rounded-xl px-4 py-3 cursor-pointer bg-neutral-50 dark:bg-neutral-900">
+        <input type="checkbox" data-price="350" class="size-5 accent-orange-600">
+        <span class="flex-1">Замена камеры или покрышки</span><span class="font-head font-bold whitespace-nowrap">100 L</span>
+      </label>
+      <label class="flex items-center gap-3 rounded-xl px-4 py-3 cursor-pointer bg-neutral-50 dark:bg-neutral-900">
+        <input type="checkbox" data-price="700" class="size-5 accent-orange-600">
+        <span class="flex-1">Правка восьмёрки</span><span class="font-head font-bold whitespace-nowrap">300 L</span>
+      </label>
+      <label class="flex items-center gap-3 rounded-xl px-4 py-3 cursor-pointer bg-neutral-50 dark:bg-neutral-900">
+        <input type="checkbox" data-price="2500" class="size-5 accent-orange-600">
+        <span class="flex-1">Комплексное ТО</span><span class="font-head font-bold whitespace-nowrap">600 L</span>
+      </label>
+      </div>
+    </div>
+    <div class="self-start rounded-xl p-6 bg-neutral-50 dark:bg-neutral-900">
+      <p class="text-neutral-600 dark:text-neutral-400">Ориентировочная стоимость работ</p>
+      <p class="mt-1 font-head font-black text-5xl"><span id="sum">0</span> L</p>
+      <label class="block mt-6 font-head text-sm font-bold" for="d">Дата визита</label>
+      <input id="d" type="date" class="mt-1 w-full rounded-lg px-3 py-2 border bg-neutral-200 border-neutral-300 dark:bg-neutral-950 dark:border-neutral-700 focus-visible:ring-2 focus-visible:ring-orange-500">
+      <label class="block mt-4 font-head text-sm font-bold" for="n">Имя</label>
+      <input id="n" autocomplete="name" class="mt-1 w-full rounded-lg px-3 py-2 border bg-neutral-200 border-neutral-300 dark:bg-neutral-950 dark:border-neutral-700 focus-visible:ring-2 focus-visible:ring-orange-500">
+      <label class="block mt-4 font-head text-sm font-bold" for="t">Телефон</label>
+      <input id="t" type="tel" autocomplete="tel" class="mt-1 w-full rounded-lg px-3 py-2 border bg-neutral-200 border-neutral-300 dark:bg-neutral-950 dark:border-neutral-700 focus-visible:ring-2 focus-visible:ring-orange-500">
+      <button id="send" type="button" class="mt-6 w-full px-6 py-3 rounded-full font-head font-bold bg-orange-600 text-white dark:bg-orange-500 dark:text-neutral-950 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2">Записаться</button>
+      <p id="ok" class="hidden mt-4" role="status"></p>
+    </div>
+  </div>
+</main>
+
+<footer class="max-w-5xl mx-auto px-5 py-10 mt-8 text-sm border-t border-neutral-300 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400">© 2026 Велосервис «Спица»</footer>
+<script>
+const boxes=document.querySelectorAll('#blist input');
+const ok=document.getElementById('ok'), d=document.getElementById('d');
+d.min=new Date().toISOString().slice(0,10);
+document.getElementById('blist').addEventListener('change',()=>{
+  let t=0;boxes.forEach(b=>{if(b.checked)t+=+b.dataset.price});
+  document.getElementById('sum').textContent=t.toLocaleString('ru-RU');
+});
+document.getElementById('send').addEventListener('click',()=>{
+  const n=document.getElementById('n').value.trim(), t=document.getElementById('t').value.trim();
+  ok.classList.remove('hidden');
+  if(![...boxes].some(b=>b.checked)){ok.textContent='Выберите хотя бы одну работу или диагностику.';return;}
+  if(!d.value){ok.textContent='Укажите дату визита.';return;}
+  if(!n||!t){ok.textContent='Укажите имя и телефон, чтобы мы подтвердили запись.';return;}
+  const dt=new Date(d.value).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+  ok.textContent=`Спасибо, ${n}! Ждём вас ${dt}. Позвоним по номеру ${t} для подтверждения.`;
+});
+</script>
+</body>
+</html>

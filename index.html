@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru"
+  class="pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] scroll-pt-[env(safe-area-inset-top)]">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Велосервис «Спица»</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Public+Sans:wght@400;500&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['variant', [
+        '@media (prefers-color-scheme: dark) { &:not([data-theme="light"] *) }',
+        '&:is([data-theme="dark"] *)'
+      ]],
+      theme: {
+        extend: {
+          fontFamily: {
+            head: ['Archivo', 'Arial', 'sans-serif'],
+            body: ['"Public Sans"', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body
+  class="font-body text-[17px] leading-relaxed bg-neutral-200 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 before:content-[''] before:fixed before:inset-x-0 before:top-0 before:h-[env(safe-area-inset-top)] before:z-30 before:bg-neutral-200 dark:before:bg-neutral-950">
+
+  <header
+    class="sticky top-[env(safe-area-inset-top)] z-40 backdrop-blur border-b bg-neutral-200/95 border-neutral-300 dark:bg-neutral-950/95 dark:border-neutral-800">
+    <div class="max-w-5xl mx-auto px-5 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+      <a href="index.html" class="font-head font-black text-2xl tracking-tight">Спица</a>
+      <nav class="flex gap-5 font-head font-bold text-[15px]">
+        <a href="index.html" class="text-orange-700 dark:text-orange-400 underline underline-offset-8">Главная</a>
+        <a href="prices.html">Цены</a>
+        <a href="booking.html">Запись</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-5 py-12 md:py-20">
+    <h1 class="font-head font-black text-5xl md:text-7xl leading-[1.02] tracking-tight max-w-3xl">Починим велосипед за
+      день и назовём цену до начала работы</h1>
+    <p class="mt-6 max-w-xl text-neutral-600 dark:text-neutral-400">Мастерская на четыре подъёмника. Принимаем
+      городские, шоссейные, горные и электро. Запчасти меняем только с вашего согласия.</p>
+    <div class="mt-8 flex flex-wrap gap-3 font-head font-bold">
+      <a href="booking.html"
+        class="px-6 py-3 rounded-full font-head font-bold bg-orange-600 text-white dark:bg-orange-500 dark:text-neutral-950 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2">Записаться
+        на ремонт</a>
+      <a href="prices.html"
+        class="px-6 py-3 rounded-full border border-neutral-400 dark:border-neutral-700 focus-visible:ring-2 focus-visible:ring-orange-500">Смотреть
+        цены</a>
+    </div>
+    <div class="mt-14 h-1 bg-neutral-400 dark:bg-neutral-700" aria-hidden="true"></div>
+    <div class="mt-10 grid sm:grid-cols-3 gap-4">
+      <div class="rounded-xl p-6 bg-neutral-50 dark:bg-neutral-900">
+        <h2 class="font-head font-extrabold text-xl">Цена заранее</h2>
+        <p class="mt-2 text-neutral-600 dark:text-neutral-400">После диагностики вы получаете список работ с суммой.
+          Дороже не будет.</p>
+      </div>
+      <div class="rounded-xl p-6 bg-neutral-50 dark:bg-neutral-900">
+        <h2 class="font-head font-extrabold text-xl">Готово за день</h2>
+        <p class="mt-2 text-neutral-600 dark:text-neutral-400">Если принесли до полудня, заберёте вечером. Сложный
+          ремонт займёт до трёх дней.</p>
+      </div>
+      <div class="rounded-xl p-6 bg-neutral-50 dark:bg-neutral-900">
+        <h2 class="font-head font-extrabold text-xl">Гарантия 30 дней</h2>
+        <p class="mt-2 text-neutral-600 dark:text-neutral-400">Работа не удалась или всё разболталось? Исправим
+          бесплатно.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer
+    class="max-w-5xl mx-auto px-5 py-10 mt-8 text-sm border-t border-neutral-300 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400">
+    © 2026 Велосервис «Спица»</footer>
+</body>
+
+</html>
